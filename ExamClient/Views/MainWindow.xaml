@@ -1,0 +1,11 @@
+<Window x:Class="ExamClient.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="考试客户端"
+        WindowState="Maximized"
+        WindowStartupLocation="CenterScreen"
+        Background="White">
+    <Frame x:Name="MainFrame"
+           NavigationUIVisibility="Hidden"
+           JournalOwnership="OwnsJournal"/>
+</Window>

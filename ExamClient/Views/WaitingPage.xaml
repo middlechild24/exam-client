@@ -1,0 +1,169 @@
+<Page x:Class="ExamClient.Views.WaitingPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="候考等待"
+      FontFamily="{StaticResource MainFont}">
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        <!-- 本页学生信息字号适度增大（仅在等待页生效，不影响其它页面） -->
+        <Style x:Key="DetailLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Foreground" Value="#999999"/>
+            <Setter Property="FontFamily" Value="{StaticResource MainFont}"/>
+        </Style>
+        <Style x:Key="DetailValue" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="FontFamily" Value="{StaticResource MainFont}"/>
+        </Style>
+    </Page.Resources>
+    <Grid Background="{StaticResource BlueGradientBrush}">
+        <Viewbox>
+            <Grid Width="1920" Height="1080">
+                <!-- 头部标题栏 -->
+                <Border Height="60" VerticalAlignment="Top" Background="#0D47A1" Opacity="0.6">
+                    <TextBlock Text="{Binding SystemTitle}" FontSize="26" Foreground="White"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+
+                <!-- 倒计时区域 -->
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,90,0,0"
+                            Visibility="{Binding CountdownVisible, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="离考试开始还有" FontSize="24" Foreground="White"
+                               HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                    <TextBlock Text="{Binding CountdownText}" FontSize="72" FontWeight="Bold"
+                               Foreground="White" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- 已开考/可进入提示（无倒计时时显示） -->
+                <Border HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,110,0,0"
+                        Padding="44,22" CornerRadius="10" Background="#33FFFFFF"
+                        Visibility="{Binding ExamStartedVisible, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="{Binding ExamStartedText}" FontSize="30" FontWeight="Bold"
+                               Foreground="White" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+                </Border>
+
+                <!-- 主内容区域 -->
+                <Border Width="1200" Height="680" CornerRadius="8" Background="White"
+                        HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,40,0,0">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="20" ShadowDepth="4" Opacity="0.15"/>
+                    </Border.Effect>
+
+                    <Grid Margin="40,30,40,30">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="380"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- 左侧：学生信息 -->
+                        <StackPanel Grid.Column="0" Margin="0,0,30,0">
+                            <!-- 照片 -->
+                            <Border Width="140" Height="170" CornerRadius="4" BorderBrush="#D9D9D9" BorderThickness="1"
+                                    HorizontalAlignment="Center" Margin="0,0,0,20">
+                                <Image Source="{Binding StudentPhotoUrl, Converter={StaticResource Base64ImageConverter}}" Stretch="UniformToFill"/>
+                            </Border>
+
+                            <!-- 学生详细信息 -->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="36"/>
+                                    <RowDefinition Height="36"/>
+                                    <RowDefinition Height="36"/>
+                                    <RowDefinition Height="36"/>
+                                    <RowDefinition Height="36"/>
+                                    <RowDefinition Height="36"/>
+                                    <RowDefinition Height="36"/>
+                                    <RowDefinition Height="36"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="姓名：" Style="{StaticResource DetailLabel}"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding DetailName}" Style="{StaticResource DetailValue}"/>
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="座号：" Style="{StaticResource DetailLabel}"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding DetailSeatNum}" Style="{StaticResource DetailValue}"/>
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="科目：" Style="{StaticResource DetailLabel}"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding DetailSubject}" Style="{StaticResource DetailValue}"/>
+
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="级别：" Style="{StaticResource DetailLabel}"/>
+                                <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding DetailGrade}" Style="{StaticResource DetailValue}"/>
+
+                                <TextBlock Grid.Row="4" Grid.Column="0" Text="工种：" Style="{StaticResource DetailLabel}"/>
+                                <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding DetailWorkType}" Style="{StaticResource DetailValue}"/>
+
+                                <TextBlock Grid.Row="5" Grid.Column="0" Text="准考证号：" Style="{StaticResource DetailLabel}"/>
+                                <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding DetailExamNum}" Style="{StaticResource DetailValue}"/>
+
+                                <TextBlock Grid.Row="6" Grid.Column="0" Text="身份证号：" Style="{StaticResource DetailLabel}"/>
+                                <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding DetailIdNum}" Style="{StaticResource DetailValue}"/>
+
+                                <TextBlock Grid.Row="7" Grid.Column="0" Text="考点：" Style="{StaticResource DetailLabel}"/>
+                                <TextBlock Grid.Row="7" Grid.Column="1" Text="{Binding DetailExamSite}" Style="{StaticResource DetailValue}"/>
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- 右侧分隔线 -->
+                        <Border Grid.Column="0" Width="1" Background="#E8E8E8" HorizontalAlignment="Right" Margin="0,10"/>
+
+                        <!-- 右侧：考试须知 -->
+                        <StackPanel Grid.Column="1" Margin="30,0,0,0">
+                            <TextBlock Text="考试须知" FontSize="30" FontWeight="Bold" Foreground="#333333"
+                                       Margin="0,0,0,15" HorizontalAlignment="Center"/>
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="430">
+                                <StackPanel>
+                                    <TextBlock TextWrapping="Wrap" FontSize="22" Foreground="#555555" LineHeight="36"
+                                               Margin="0,0,0,8"
+                                               Text="1、 考生答题前，应认真核对姓名、身份证号、申报工种、申报级别等个人基本信息，如有疑问应举手向监考人员示意报告。"/>
+                                    <TextBlock TextWrapping="Wrap" FontSize="22" Foreground="#555555" LineHeight="36"
+                                               Margin="0,0,0,8"
+                                               Text="2、 考试期间，须严格遵守考场纪律，服从考场管理，考试时不准吸烟，不准交头接耳、喧哗、吵闹，不准代考，不准利用其它通迅设备逬行作弊等，违者按《考务工作细则》有关规定处理。"/>
+                                    <TextBlock TextWrapping="Wrap" FontSize="22" Foreground="#555555" LineHeight="36"
+                                               Margin="0,0,0,8"
+                                               Text="3、 考生考试中途因故掉线，应立即举手示意监考人员，在监考人员的协助下重新登录，经服务器允许确认后继续答题，先前所做的答案仍在。"/>
+                                    <TextBlock TextWrapping="Wrap" FontSize="22" Foreground="#555555" LineHeight="36"
+                                               Margin="0,0,0,8"
+                                               Text="4、 试卷一旦提交，则不能再答卷或修改。"/>
+                                    <TextBlock TextWrapping="Wrap" FontSize="22" Foreground="#555555" LineHeight="36"
+                                               Text="5、 考试结束信号发出后，考生应当立即停止答题，经监考人员允许后方可离开。"/>
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <!-- 我已阅读 复选框（水平居中，文字与框垂直对齐） -->
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">
+                                <CheckBox Content="我已阅读" IsChecked="{Binding IsRulesAcknowledged}"
+                                          FontSize="22" Foreground="#333333"
+                                          VerticalContentAlignment="Center" Cursor="Hand"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- 底部提示文字 -->
+                <TextBlock Text="{Binding StatusText}" FontSize="18" Foreground="White"
+                           HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,50"
+                           Opacity="0.9"/>
+
+                <!-- 进入考场按钮 -->
+                <Button Content="进入考场" Style="{StaticResource PrimaryButton}"
+                        Command="{Binding EnterExamCommand}"
+                        FontSize="20" Padding="40,12"
+                        HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,80"
+                        Visibility="{Binding EnterExamVisible, Converter={StaticResource BoolToVis}}"/>
+
+                <!-- 加载遮罩 -->
+                <Border Background="#80000000" Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="加载中..." FontSize="22" Foreground="White" HorizontalAlignment="Center"
+                                   Margin="0,0,0,10"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Viewbox>
+    </Grid>
+</Page>

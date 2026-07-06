@@ -1,0 +1,149 @@
+<Page x:Class="ExamClient.Views.ResultPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="考试成绩"
+      FontFamily="{StaticResource MainFont}">
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </Page.Resources>
+    <Grid Background="#179ef3">
+        <Viewbox>
+            <Grid Width="1920" Height="1080">
+                <!-- 顶部成功横幅 -->
+                <Border Height="120" VerticalAlignment="Top" Background="#179AF3">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="✓ 考试完成" FontSize="36" FontWeight="Bold" Foreground="White"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 成绩卡片 -->
+                <Border Width="900" CornerRadius="8" Background="White"
+                        HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,160,0,0"
+                        Visibility="{Binding HasScore, Converter={StaticResource BoolToVis}}">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="20" ShadowDepth="4" Opacity="0.15"/>
+                    </Border.Effect>
+
+                    <StackPanel Margin="40,30,40,30">
+                        <!-- 学生信息行 -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,25">
+                            <TextBlock FontSize="18" Foreground="#333333" Margin="0,0,30,0">
+                                <Run Text="姓名："/>
+                                <Run Text="{Binding StuName, Mode=OneWay}" FontWeight="Bold"/>
+                            </TextBlock>
+                            <TextBlock FontSize="18" Foreground="#333333" Margin="0,0,30,0">
+                                <Run Text="准考证号："/>
+                                <Run Text="{Binding ZkzNum, Mode=OneWay}" FontWeight="Bold"/>
+                            </TextBlock>
+                            <TextBlock FontSize="18" Foreground="#333333">
+                                <Run Text="座位号："/>
+                                <Run Text="{Binding SeatNum, Mode=OneWay}" FontWeight="Bold"/>
+                            </TextBlock>
+                        </StackPanel>
+
+                        <TextBlock Text="考试成绩" FontSize="20" Foreground="#333333"
+                                   HorizontalAlignment="Center" Margin="0,0,0,15" FontWeight="Bold"/>
+
+                        <!-- 成绩表格表头 -->
+                        <Grid Width="400" HorizontalAlignment="Center">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="200"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" BorderBrush="#99ccff" BorderThickness="1,1,0,1"
+                                    Background="#99ccff" Padding="8,10">
+                                <TextBlock Text="考试科目" FontSize="16" Foreground="#333333" FontWeight="Bold"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <Border Grid.Column="1" BorderBrush="#99ccff" BorderThickness="1,1,0,1"
+                                    Background="#99ccff" Padding="8,10">
+                                <TextBlock Text="考试成绩" FontSize="16" Foreground="#333333" FontWeight="Bold"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+
+                        <!-- 成绩表格数据行 -->
+                        <ItemsControl ItemsSource="{Binding ScoreItems}" HorizontalAlignment="Center">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Width="400">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="200"/>
+                                            <ColumnDefinition Width="200"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Grid.Column="0" BorderBrush="#99ccff" BorderThickness="1,1,0,1"
+                                                Background="#E6F0FF" Padding="8,10">
+                                            <TextBlock Text="{Binding Subject}" FontSize="16" Foreground="#333333"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <Border Grid.Column="1" BorderBrush="#99ccff" BorderThickness="1"
+                                                Padding="8,10">
+                                            <TextBlock Text="{Binding Score}" FontSize="16" Foreground="#333333"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- 免责声明 -->
+                        <TextBlock Text="{Binding DisclaimerText}" FontSize="13" Foreground="#999999"
+                                   TextWrapping="Wrap" HorizontalAlignment="Center" Margin="0,20,0,0"
+                                   TextAlignment="Center" LineHeight="22"
+                                   Visibility="{Binding ShowDisclaimer, Converter={StaticResource BoolToVis}}"/>
+
+                        <!-- 继续下一场按钮 -->
+                        <Button Content="继续下一场考试" Command="{Binding ContinueNextCommand}"
+                                FontSize="16" Padding="30,10" Margin="0,20,0,0"
+                                HorizontalAlignment="Center"
+                                Cursor="Hand" Visibility="{Binding CanContinueNext, Converter={StaticResource BoolToVis}}">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="border" Background="White" BorderBrush="#1890FF"
+                                            BorderThickness="1" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="border" Property="Background" Value="#F0F8FF"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
+                        <!-- 自动返回倒计时 -->
+                        <TextBlock Text="{Binding AutoReturnText}" FontSize="14" Foreground="#666666"
+                                   HorizontalAlignment="Center" Margin="0,15,0,0"
+                                   Visibility="{Binding ShowDisclaimer, Converter={StaticResource BoolToVis}}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 等待出分区域 -->
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                            Visibility="{Binding IsWaiting, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="{Binding WaitingMessage}" FontSize="24" Foreground="White"
+                               HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
+                </StackPanel>
+
+                <!-- 下一科信息卡片 -->
+                <Border Width="900" CornerRadius="8" Background="#0D47A1" Opacity="0.6"
+                        HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,60"
+                        Visibility="{Binding HasNextSubject, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Margin="30,20,30,20" HorizontalAlignment="Center">
+                        <TextBlock Text="{Binding CurrentMode}" FontSize="14" Foreground="White"
+                                   HorizontalAlignment="Center" Margin="0,0,0,10"
+                                   Visibility="{Binding HasNextSubject, Converter={StaticResource BoolToVis}}"/>
+                        <TextBlock FontSize="16" Foreground="White" HorizontalAlignment="Center">
+                            <Run Text="下一科："/>
+                            <Run Text="{Binding NextSubjectName, Mode=OneWay}" FontWeight="Bold"/>
+                            <Run Text="    考试时间："/>
+                            <Run Text="{Binding NextSubjectTime, Mode=OneWay}" FontWeight="Bold"/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Viewbox>
+    </Grid>
+</Page>

@@ -1,0 +1,27 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.cachefile
+
+# NuGet
+packages/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs
+*.exe
+*.dll
+*.pdb
+*.tmp
+
+# IDE
+.vscode/
+.claude/
+
+# Rider
+.idea/
